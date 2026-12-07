@@ -14,7 +14,7 @@ on:
 
 jobs:
   image:
-    uses: sujaykumarsuman/.github/.github/workflows/build-push.yml@main
+    uses: sujaykumarsuman/.github/.github/workflows/build-push.yml@checkout-v7
     with:
       image: ghcr.io/sujaykumarsuman/projects-hub
       context: projects
