@@ -74,6 +74,7 @@ Traefik routes by host + path prefix, and priority breaks ties:
 | `projects.sujaykumar.dev/airlift` | airlift | 100 | `infra` |
 | `projects.sujaykumar.dev/landscape` | landscape | 90 | `infra` |
 | `projects.sujaykumar.dev/dsa` | root-to-leaf | 100 | `infra` |
+| `projects.sujaykumar.dev/storage` | write-ahead | 100 | `infra` |
 
 The routes, priorities, TLS, and namespaces are all rendered by the shared
 `charts/project` Helm chart in **`sujaykumarsuman/infra`** (`apps/<app>.yaml`).
