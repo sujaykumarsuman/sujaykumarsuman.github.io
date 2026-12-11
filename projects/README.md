@@ -75,6 +75,10 @@ Traefik routes by host + path prefix, and priority breaks ties:
 | `projects.sujaykumar.dev/landscape` | landscape | 90 | `infra` |
 | `projects.sujaykumar.dev/dsa` | root-to-leaf | 100 | `infra` |
 | `projects.sujaykumar.dev/storage` | write-ahead | 100 | `infra` |
+| `projects.sujaykumar.dev/ai` | turing-token | 95 | `infra` |
+
+`PathPrefix(/ai)` is a plain string prefix and also matches `/airlift`, so
+airlift's routes (100 and up) must outrank turing-token's 95.
 
 The routes, priorities, TLS, and namespaces are all rendered by the shared
 `charts/project` Helm chart in **`sujaykumarsuman/infra`** (`apps/<app>.yaml`).
