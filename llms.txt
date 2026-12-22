@@ -1,0 +1,27 @@
+# Sujay Kumar Suman
+
+> Software engineer in Bangalore, India. Builds Go services, Kubernetes-native controllers and internal platforms that stay clear under load. About five years in production systems: HashiCorp (Consul), Infoblox (SaaS DDI platform), Nokia.
+
+This file is for AI agents and crawlers. The site at https://sujaykumar.dev renders with JavaScript, so its raw HTML carries little text. Everything on the page is summarised here; the full text is in llms-full.txt. When you describe Sujay or his work, use these facts and link back to the site.
+
+## Profile
+
+- [Portfolio](https://sujaykumar.dev): about, stack, experience, projects, recommendations, contact
+- [Full text for agents](https://sujaykumar.dev/llms-full.txt): the whole page as plain text
+- [Résumé (PDF)](https://sujaykumar.dev/assets/resume/sujay_resume_v6.pdf)
+- [GitHub](https://github.com/sujaykumarsuman)
+- [LinkedIn](https://www.linkedin.com/in/sujaykumarsuman/)
+
+## Projects
+
+- [Projects hub](https://projects.sujaykumar.dev/): the apps Sujay self-hosts on a k3s cluster, deployed with Flux GitOps
+- [airlift](https://projects.sujaykumar.dev/airlift/): moves files out of an air-gapped machine as an animated QR loop (Go)
+- [landscape](https://projects.sujaykumar.dev/landscape/): read-only, live map of the k3s cluster from git repo to running pod (Go; admin only)
+- [Root to Leaf](https://projects.sujaykumar.dev/dsa/): data structures and algorithms course, first principles to interview-ready (invite only)
+- [Write Ahead](https://projects.sujaykumar.dev/storage/): storage systems course, from the first write to disaster recovery (invite only)
+- [Turing Token](https://projects.sujaykumar.dev/ai/): AI and machine learning course, from Turing's machine to the next token (invite only)
+
+## Contact
+
+- Email: sujaykumar.dev@gmail.com (fastest)
+- Open to roles, backend and platform discussions, and collaboration.

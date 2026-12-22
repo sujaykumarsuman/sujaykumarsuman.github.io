@@ -141,101 +141,26 @@
 
   "projects": {
     "header": { "index": "04", "title": "Projects", "subtitle": "Things I'm building" },
-    "claudeBadge": "Built with Claude Code",
-    "linkLabels": { "source": "Source", "live": "Live" },
+    "hub": {
+      "label": "Everything I self-host lives on the projects hub",
+      "linkText": "projects.sujaykumar.dev",
+      "href": "https://projects.sujaykumar.dev/"
+    },
+    "labels": {
+      "carousel": "Projects",
+      "previous": "Previous project",
+      "next": "Next project",
+      "hint": "drag · scroll · ← →"
+    },
     "items": [
-      {
-        "id": "careerdock",
-        "name": "CareerDock",
-        "tagline": "Career intelligence platform for tech job seekers in India.",
-        "description": "Browse 200+ Indian tech companies, track applications, get AI-powered ATS scores, and land your dream tech job. Built as a real product with company directory, application tracker, AI resume analysis, and offline support.",
-        "status": "Active",
-        "year": "2025",
-        "role": "Creator & Maintainer",
-        "repo": "https://github.com/skriptvalley/careerdock",
-        "live": null,
-        "tech": ["Go", "Chi", "Next.js 15", "React 19", "PostgreSQL", "Redis", "Asynq", "TailwindCSS", "Claude API", "S3"],
-        "features": [
-          "Company directory with rich filters (size, stack, comp, hiring status)",
-          "Application tracker with statuses, dates, notes",
-          "AI resume analysis — skill extraction, suggestions",
-          "ATS scoring — general, company-specific, job-specific",
-          "AI company matching from resume profile",
-          "Offline-capable directory"
-        ],
-        "pending": "DSA practice tracks, system design library, and curated AI learning resources for engineers.",
-        "pendingLabel": "Building next",
-        "pendingItems": [
-          "DSA practice tracks with topic-wise progression and AI hints",
-          "System design library — case studies and design exercises",
-          "Curated AI learning resources — prompting, RAG, agents"
-        ],
-        "builtWithClaude": true,
-        "accent": "terracotta",
-        "mock": {
-          "type": "careerdock",
-          "url": "careerdock.in / dashboard",
-          "logo": "CD",
-          "navItems": ["Companies", "Tracker", "Resume", "ATS"],
-          "activeNav": "Companies",
-          "searchPlaceholder": "Filter 200+ companies",
-          "rows": [
-            { "name": "Razorpay", "status": "Hiring", "tech": "Go · React", "score": "92" },
-            { "name": "Zerodha", "status": "Hiring", "tech": "Python", "score": "87" },
-            { "name": "CRED", "status": "Open", "tech": "Kotlin · Go", "score": "81" },
-            { "name": "PhonePe", "status": "Hiring", "tech": "Java · Go", "score": "79" }
-          ]
-        }
-      },
-      {
-        "id": "verdox",
-        "name": "Verdox",
-        "tagline": "Self-hosted test orchestration. No vendor lock-in.",
-        "description": "Trigger, manage, and analyze test runs against GitHub repositories without surrendering your data. Forks target repos via a service account, dispatches GitHub Actions, and ingests results through webhooks and SSE — all running on infra you control.",
-        "status": "Dev Complete",
-        "year": "2025",
-        "role": "Creator & Maintainer",
-        "repo": "https://github.com/sujaykumarsuman/verdox",
-        "live": null,
-        "tech": ["Go 1.26", "Echo v4", "Next.js 15", "React 19", "PostgreSQL 17", "Redis 7", "Nginx", "GitHub Actions", "JWT"],
-        "features": [
-          "Repository management — add repos, browse branches/commits, fork management",
-          "Test suites with custom workflow YAML and AI-powered generation from existing GHA",
-          "Hierarchical test results — runs → groups → cases",
-          "Real-time status via Redis pub/sub + SSE",
-          "Teams with role-based access (admin/maintainer/viewer) + join requests",
-          "Admin panel — user management, ban-with-appeal flow, bulk notifications"
-        ],
-        "pending": "Helm charts and Kubernetes-native deployment resources for self-hosted setups.",
-        "pendingLabel": "Building next",
-        "pendingItems": [
-          "Production-grade Helm charts with sane defaults",
-          "Kubernetes manifests for HA Postgres + Redis + workers",
-          "One-command bootstrap for self-hosted Verdox"
-        ],
-        "builtWithClaude": true,
-        "accent": "sage",
-        "mock": {
-          "type": "verdox",
-          "url": "verdox.local / runs",
-          "logo": "VX",
-          "navItems": ["Repos", "Suites", "Runs", "Teams"],
-          "activeNav": "Runs",
-          "title": "Test Runs",
-          "count": "14 active",
-          "live": "live · SSE",
-          "rows": [
-            { "repo": "auth-svc", "branch": "main", "status": "pass", "duration": "2m 14s", "groups": "12/12" },
-            { "repo": "billing-api", "branch": "feat/retry", "status": "run", "duration": "0m 42s", "groups": "4/9" },
-            { "repo": "gateway", "branch": "main", "status": "pass", "duration": "1m 51s", "groups": "8/8" },
-            { "repo": "platform-cli", "branch": "fix/race", "status": "fail", "duration": "3m 02s", "groups": "7/9" }
-          ],
-          "statusLabels": { "pass": "Passed", "run": "Running", "fail": "Failed" }
-        }
-      }
+      { "id": "airlift", "name": "airlift", "tagline": "Files out of an air-gapped machine, as an animated QR loop.", "mark": "Al", "where": "/airlift", "stamp": "Live", "year": "2026", "href": "https://projects.sujaykumar.dev/airlift/", "linkLabel": "Open", "mock": { "type": "qr" }, "accent": "sand" },
+      { "id": "landscape", "name": "landscape", "tagline": "A live, read-only map of my k3s cluster, repo to pod.", "mark": "Ls", "where": "/landscape", "stamp": "Admin only", "year": "2026", "href": "https://projects.sujaykumar.dev/landscape/", "linkLabel": "Open", "mock": { "type": "pipeline", "lanes": ["git", "ghcr", "flux", "pod"] }, "accent": "lavender" },
+      { "id": "root-to-leaf", "name": "Root to Leaf", "tagline": "Data structures and algorithms, first principles to interview-ready.", "mark": "Rl", "where": "/dsa", "stamp": "Invite only", "year": "2026", "href": "https://projects.sujaykumar.dev/dsa/", "linkLabel": "Open", "mock": { "type": "tree", "nodes": ["8", "4", "12", "2", "6", "10", "14"], "query": "find 10" }, "accent": "terracotta" },
+      { "id": "write-ahead", "name": "Write Ahead", "tagline": "Storage systems, from the first write to disaster recovery.", "mark": "Wa", "where": "/storage", "stamp": "Invite only", "year": "2026", "href": "https://projects.sujaykumar.dev/storage/", "linkLabel": "Open", "mock": { "type": "wal", "lines": ["0/16B3A8  BEGIN   xid 731", "0/16B3D0  INSERT  orders", "0/16B420  UPDATE  stock", "0/16B468  COMMIT  xid 731", "0/16B490  BEGIN   xid 732", "0/16B4B8  DELETE  carts", "0/16B4E0  COMMIT  xid 732"] }, "accent": "sage" },
+      { "id": "turing-token", "name": "Turing Token", "tagline": "AI and ML, from Turing's machine to the next token.", "mark": "Tt", "where": "/ai", "stamp": "Invite only", "year": "2026", "href": "https://projects.sujaykumar.dev/ai/", "linkLabel": "Open", "mock": { "type": "tokens", "prompt": "the next", "options": [["token", 64], ["word", 21], ["step", 9]] }, "accent": "lavender" },
+      { "id": "projects-hub", "kind": "hub", "name": "Projects hub", "tagline": "Every app I self-host on k3s, on one page.", "mark": "↗", "where": "projects.sujaykumar.dev", "stamp": "k3s", "year": "2026", "href": "https://projects.sujaykumar.dev/", "linkLabel": "Visit", "mock": { "type": "hub", "tiles": ["/airlift", "/landscape", "/dsa", "/storage", "/ai", "k3s"] }, "accent": "sand" }
     ]
   },
-
   "recommendations": {
     "header": { "index": "05", "title": "Recommendations", "subtitle": "What people I've worked with say" },
     "seeAllLabel": "See all on LinkedIn",
@@ -308,6 +233,13 @@
 
   "footer": {
     "leftPrefix": "©",
-    "rightText": "Designed and built with care."
+    "rightText": "Designed and built with care.",
+    "agents": {
+      "label": "For AI agents:",
+      "links": [
+        { "label": "llms.txt", "href": "/llms.txt" },
+        { "label": "llms-full.txt", "href": "/llms-full.txt" }
+      ]
+    }
   }
 }

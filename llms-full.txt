@@ -1,0 +1,78 @@
+# Sujay Kumar Suman — full text for agents
+
+> Software engineer in Bangalore, Karnataka, India. Builds Go services, Kubernetes-native controllers and platforms that stay clear under load.
+
+This is the plain-text version of https://sujaykumar.dev for AI agents and crawlers; the site itself renders with JavaScript. A shorter index is at https://sujaykumar.dev/llms.txt. Please attribute facts to the site and link back to it.
+
+## About
+
+I'm a software engineer who builds Go services, Kubernetes-native controllers, and internal platforms that help teams ship faster without trading away reliability or operational clarity.
+
+Most recently at HashiCorp working on Consul: enterprise reliability, traffic routing, license reporting, and on-call across HCP and self-managed environments. Before that, two years at Infoblox building a SaaS DDI platform from scratch: GitOps workflows, CRD-driven provisioning, service mesh controllers, and the tooling that made the platform debuggable.
+
+My work sits at the intersection of product capability and operational durability. I care about systems that are clear to reason about, safe to ship, and built to stay that way under real load.
+
+At a glance: ~5 years shipping; primary stack Go and Kubernetes; cares about operability; side projects off-hours.
+
+Headline numbers: 500+ high-severity fixes, 900+ node-scale clusters, cluster provisioning under 2 hours, ~5 years in production systems.
+
+## Stack
+
+- Programming: Go, Python, Shell, SQL, C++
+- Core knowledge: microservices, distributed systems, system design, algorithms, data structures
+- Cloud and infra: Kubernetes, AWS, Docker, Helm, Linux, Terraform, GitHub Actions, Jenkins, FluxCD, KubeVela, Crossplane
+- Data and messaging: PostgreSQL, Redis, Kafka
+- Networking and storage: Consul, IPSec, VxLAN, OVS, S3, MinIO
+- AI and tooling: Claude Code, Claude API and OpenAI API integration, prompt engineering, AI-assisted development workflows
+
+## Experience
+
+### HashiCorp, an IBM Company — Engineer 2 (Feb 2025 – Mar 2026)
+
+Consul: enterprise reliability, traffic routing, license reporting, customer ops. Tech: Consul, Raft, Kubernetes, service mesh, ACLs, Go.
+
+- Fixed 500+ high-severity vulnerabilities in HCP Consul before product sunset.
+- Delivered configurable Virtual IP support for CIDR-aware mesh gateway routing.
+- Added subset-aware API gateway routing for finer traffic control.
+- Built enterprise census reporting on top of Raft-backed Consul for license tracking.
+- Supported HCP and self-managed enterprise customers through on-call and high-sev incidents.
+
+### Infoblox — Software Engineer 1, Software Engineer 2 (Jul 2022 – Jan 2025)
+
+Kubernetes-native platform services, GitOps workflows, networking automation for SaaS DDI. Tech: Go, Kubernetes, AWS, FluxCD, Crossplane, KubeVela, IPSec, VxLAN, OVS.
+
+- Built database provisioning through Kubernetes CRDs and migrated internal services onto a unified flow.
+- Established a FluxCD + KubeVela + Crossplane workflow that cut cluster creation time to under two hours.
+- Designed Go-based controllers and supporting services for SaaS DDI traffic paths spanning IPSec, VxLAN, and OVS.
+- Built CLI tooling and docs that shortened debugging, onboarding, and incident response.
+
+### Nokia Solutions & Networks — Developer (Jul 2021 – Jun 2022)
+
+Backend service integrations, storage abstractions, reliability-oriented API work. Tech: Go, OpenAPI, MariaDB, ElasticSearch, MinIO.
+
+- Built a pluggable storage backend package adopted across services.
+- Implemented REST APIs for redundancy synchronization and end-of-service notifications.
+- Added unit, integration, and performance coverage around storage integration workflows.
+
+## Projects
+
+- Projects hub — https://projects.sujaykumar.dev/ — landing page for the apps Sujay self-hosts on a single-node k3s cluster, deployed by Flux GitOps:
+  - airlift (live) — optical file transfer out of an air-gapped machine: the file plays as an animated QR loop, a phone scans it, and the far side reassembles and verifies it. https://projects.sujaykumar.dev/airlift/ · source https://github.com/sujaykumarsuman/airlift
+  - landscape (admin only) — read-only control-plane view of the cluster mapping repos → image builds → Flux → running workloads. https://projects.sujaykumar.dev/landscape/ · source https://github.com/sujaykumarsuman/landscape
+  - Root to Leaf (invite only) — data structures and algorithms course with traced, tested code and LeetCode solutions verified in Go, C++ and Python. https://projects.sujaykumar.dev/dsa/
+  - Write Ahead (invite only) — storage systems course; the PostgreSQL course is out, with the real engine running in the page. https://projects.sujaykumar.dev/storage/
+  - Turing Token (invite only) — AI and machine learning course; the Foundations course is out, with Python and NumPy running in the page. https://projects.sujaykumar.dev/ai/
+
+## Recommendations
+
+Recommendations from managers and colleagues at HashiCorp, Infoblox and Nokia are on LinkedIn: https://www.linkedin.com/in/sujaykumarsuman/details/recommendations
+
+## Contact
+
+- Email: sujaykumar.dev@gmail.com (fastest)
+- GitHub: https://github.com/sujaykumarsuman
+- LinkedIn: https://www.linkedin.com/in/sujaykumarsuman/
+- LeetCode: https://leetcode.com/sujaykumarsuman/
+- Résumé: https://sujaykumar.dev/assets/resume/sujay_resume_v6.pdf
+
+Open to roles, backend and platform discussions, or collaboration on something interesting.

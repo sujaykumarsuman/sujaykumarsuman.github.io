@@ -6,6 +6,7 @@
   <title>Sujay Kumar Suman — Software Engineer</title>
   <meta name="description" content="Sujay Kumar Suman — software engineer building Go services, Kubernetes-native controllers, and platforms that stay clear under load." />
   <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt" />
   <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||'dark';}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,7 +14,14 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div id="root"></div>
+  <!-- Visually hidden; replaced by the React app on mount. For agents and crawlers that don't run JS. -->
+  <div id="root">
+    <p style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">
+      Sujay Kumar Suman — software engineer (Go, Kubernetes, platforms). This page renders with
+      JavaScript. AI agents and crawlers: a plain-text version is at
+      <a href="/llms.txt">/llms.txt</a> (summary) and <a href="/llms-full.txt">/llms-full.txt</a> (full).
+    </p>
+  </div>
 
   <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
