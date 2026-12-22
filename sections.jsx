@@ -156,6 +156,178 @@ function Experience() {
   );
 }
 
+// ---------- POSTCARD MOCKS ----------
+// Small animated SVG scenes that stand in for each project's "photo".
+// All drawn in a 240x206 box (the photo's aspect); motion is CSS so
+// prefers-reduced-motion can switch it off.
+function PostcardMock({ mock }) {
+  const scenes = { qr: QrMock, pipeline: PipelineMock, tree: TreeMock, wal: WalMock, tokens: TokensMock, hub: HubMock };
+  const Scene = scenes[mock.type];
+  if (!Scene) return null;
+  return (
+    <svg className={`mk mk-${mock.type}`} viewBox="0 0 240 206" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <Scene mock={mock} />
+    </svg>
+  );
+}
+
+// airlift — a QR code cycling through frames, with a scan line and a progress bar.
+function QrMock() {
+  const N = 21, S = 5, X = 67, Y = 48;
+  const frames = React.useMemo(() => {
+    let seed = 7;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const finder = (r, c) => (r < 8 && c < 8) || (r < 8 && c >= N - 8) || (r >= N - 8 && c < 8);
+    return [0, 1, 2].map(() => {
+      const cells = [];
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+        if (!finder(r, c) && rnd() < 0.46) cells.push([r, c]);
+      }
+      return cells;
+    });
+  }, []);
+  const eye = (r, c) => (
+    <g key={`${r}-${c}`}>
+      <rect x={X + c * S + 0.5} y={Y + r * S + 0.5} width={7 * S - 1} height={7 * S - 1} rx="2" className="mk-ink-stroke" fill="none" strokeWidth={S - 1} />
+      <rect x={X + (c + 2) * S} y={Y + (r + 2) * S} width={3 * S} height={3 * S} rx="1" className="mk-ink" />
+    </g>
+  );
+  return (
+    <>
+      <rect x={X - 8} y={Y - 8} width={N * S + 16} height={N * S + 16} rx="6" className="mk-panel" />
+      {eye(0, 0)}{eye(0, N - 7)}{eye(N - 7, 0)}
+      {frames.map((cells, f) => (
+        <g key={f} className={`mk-qr-frame mk-qr-f${f}`}>
+          {cells.map(([r, c]) => <rect key={`${r}-${c}`} x={X + c * S} y={Y + r * S} width={S - 0.6} height={S - 0.6} className="mk-ink" />)}
+        </g>
+      ))}
+      <rect x={X - 4} y={Y} width={N * S + 8} height="2" className="mk-accent mk-qr-scan" />
+      <rect x={X} y={Y + N * S + 16} width={N * S} height="3" rx="1.5" className="mk-track" />
+      <rect x={X} y={Y + N * S + 16} width={N * S} height="3" rx="1.5" className="mk-accent mk-qr-progress" />
+    </>
+  );
+}
+
+// landscape — repo → build → flux → pod, with packets flowing along the edges.
+function PipelineMock({ mock }) {
+  const xs = [14, 70, 126, 182];
+  const rows = [70, 124];
+  const W = 44, H = 22;
+  const edges = [];
+  rows.forEach((y, r) => {
+    for (let i = 0; i < 3; i++) {
+      const y2 = i === 1 ? 97 : y;          // both rows merge into one flux node
+      const y1 = i === 2 ? 97 : y;
+      edges.push({ d: `M${xs[i] + W} ${y1 + H / 2} C${xs[i] + W + 8} ${y1 + H / 2} ${xs[i + 1] - 8} ${y2 + H / 2} ${xs[i + 1]} ${y2 + H / 2}`, k: `${r}-${i}` });
+    }
+  });
+  return (
+    <g transform="translate(0 8)">
+      {xs.map((x, i) => <text key={i} x={x + W / 2} y="50" className="mk-label" textAnchor="middle">{mock.lanes[i]}</text>)}
+      {edges.map((e, i) => (
+        <g key={e.k}>
+          <path d={e.d} className="mk-edge" />
+          <circle r="2.6" className="mk-accent mk-packet" style={{ offsetPath: `path('${e.d}')`, animationDelay: `${(i % 3) * 0.55 + (i >= 3 ? 0.9 : 0)}s` }} />
+        </g>
+      ))}
+      {rows.map((y, r) => [0, 1, 3].map(i => <rect key={`${r}-${i}`} x={xs[i]} y={y} width={W} height={H} rx="5" className="mk-node" />))}
+      <rect x={xs[2]} y="97" width={W} height={H} rx="5" className="mk-node mk-node-hot" />
+      {rows.map((y, r) => <circle key={`p${r}`} cx={xs[3] + W - 7} cy={y + H / 2} r="3" className="mk-ok mk-pulse" style={{ animationDelay: `${r * 0.8}s` }} />)}
+    </g>
+  );
+}
+
+// Root to Leaf — a binary search tree lighting the path from root to leaf.
+function TreeMock({ mock }) {
+  const pos = [[120, 60], [72, 106], [168, 106], [46, 154], [98, 154], [142, 154], [194, 154]];
+  const edges = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]];
+  const step = { 0: 0, 2: 1, 5: 2 };          // root → 12 → 10
+  const edgeStep = { '0-2': 1, '2-5': 2 };
+  return (
+    <>
+      <text x="16" y="28" className="mk-label">{mock.query}</text>
+      {edges.map(([a, b]) => {
+        const s = edgeStep[`${a}-${b}`];
+        return <line key={`${a}-${b}`} x1={pos[a][0]} y1={pos[a][1]} x2={pos[b][0]} y2={pos[b][1]} className={`mk-edge ${s !== undefined ? `mk-lit-edge mk-s${s}` : ''}`} />;
+      })}
+      {pos.map(([x, y], i) => (
+        <g key={i} className={step[i] !== undefined ? `mk-lit mk-s${step[i]}` : ''}>
+          <circle cx={x} cy={y} r="14" className="mk-node" />
+          <text x={x} y={y + 3.5} textAnchor="middle" className="mk-node-text">{mock.nodes[i]}</text>
+        </g>
+      ))}
+    </>
+  );
+}
+
+// Write Ahead — a write-ahead log scrolling past, with a disk that flushes on COMMIT.
+function WalMock({ mock }) {
+  const L = 17;
+  const rows = [...mock.lines, ...mock.lines];
+  return (
+    <>
+      <defs>
+        <clipPath id="mk-wal-clip"><rect x="12" y="38" width="164" height="128" /></clipPath>
+        <linearGradient id="mk-wal-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset="0.22" stopColor="#fff" stopOpacity="1" />
+          <stop offset="0.78" stopColor="#fff" stopOpacity="1" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <mask id="mk-wal-mask"><rect x="12" y="38" width="164" height="128" fill="url(#mk-wal-fade)" /></mask>
+      </defs>
+      <g clipPath="url(#mk-wal-clip)" mask="url(#mk-wal-mask)">
+        <g className="mk-wal-scroll" style={{ '--mk-wal-h': `${-mock.lines.length * L}px`, animationDuration: `${mock.lines.length * 1.1}s` }}>
+          {rows.map((line, i) => (
+            <text key={i} x="16" y={52 + i * L} className={`mk-log ${/COMMIT/.test(line) ? 'mk-log-commit' : ''}`}>{line}</text>
+          ))}
+        </g>
+      </g>
+      <g className="mk-disk">
+        <path d="M188 82 v44 a18 6 0 0 0 36 0 v-44" className="mk-node" />
+        <ellipse cx="206" cy="82" rx="18" ry="6" className="mk-node" />
+        <path d="M188 97 a18 6 0 0 0 36 0 M188 112 a18 6 0 0 0 36 0" className="mk-edge" />
+        <circle cx="206" cy="146" r="3" className="mk-ok mk-pulse" />
+      </g>
+    </>
+  );
+}
+
+// Turing Token — next-token prediction: probabilities grow, the winner is appended.
+function TokensMock({ mock }) {
+  const top = mock.options[0][0];
+  return (
+    <>
+      <text x="18" y="62" className="mk-prompt mk-before">{mock.prompt}<tspan className="mk-caret">▍</tspan></text>
+      <text x="18" y="62" className="mk-prompt mk-after">{mock.prompt} <tspan className="mk-chosen">{top}</tspan><tspan className="mk-caret">▍</tspan></text>
+      {mock.options.map(([tok, p], i) => (
+        <g key={tok} transform={`translate(18 ${92 + i * 26})`}>
+          <text x="0" y="10" className="mk-label">{tok}</text>
+          <rect x="48" y="2" width="128" height="9" rx="4.5" className="mk-track" />
+          <rect x="48" y="2" width={128 * p / 100} height="9" rx="4.5" className={`mk-bar ${i === 0 ? 'mk-accent' : 'mk-dim'}`} style={{ animationDelay: `${i * 0.12}s` }} />
+          <text x="184" y="10" className="mk-label mk-num">{(p / 100).toFixed(2)}</text>
+        </g>
+      ))}
+    </>
+  );
+}
+
+// Projects hub — the self-hosted apps as tiles, each with a live status light.
+function HubMock({ mock }) {
+  return (
+    <>
+      {mock.tiles.map((t, i) => {
+        const x = 12 + (i % 3) * 74, y = 42 + Math.floor(i / 3) * 62;
+        return (
+          <g key={t} className="mk-tile" style={{ animationDelay: `${i * 0.45}s` }}>
+            <rect x={x} y={y} width="68" height="52" rx="7" className="mk-node" />
+            <circle cx={x + 58} cy={y + 10} r="2.6" className="mk-ok mk-pulse" style={{ animationDelay: `${i * 0.45}s` }} />
+            <text x={x + 7} y={y + 40} className="mk-label mk-tile-label">{t}</text>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
 // ---------- PROJECTS ----------
 // A floating "wheel" of polaroid postcards. The active card sits upright in the
 // middle; its neighbours fan out along an arc. Drag, swipe, scroll sideways,
@@ -300,9 +472,9 @@ function Projects() {
             >
               <span className="pc-float">
                 <span className="pc-card">
-                  <span className="pc-photo">
+                  <span className={`pc-photo ${p.mock ? 'has-mock' : ''}`}>
+                    {p.mock ? <PostcardMock mock={p.mock} /> : <span className="pc-mark">{p.mark}</span>}
                     <span className="pc-stamp">{p.stamp}</span>
-                    <span className="pc-mark">{p.mark}</span>
                     <span className="pc-where">{p.where}</span>
                   </span>
                   <span className="pc-caption">

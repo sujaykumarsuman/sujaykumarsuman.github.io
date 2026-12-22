@@ -56,8 +56,6 @@ Backend service integrations, storage abstractions, reliability-oriented API wor
 
 ## Projects
 
-- CareerDock (2025, active) — career intelligence for tech job seekers in India: company directory, application tracker, AI résumé analysis and ATS scoring. Go, Chi, Next.js, PostgreSQL, Redis, Claude API. Source: https://github.com/skriptvalley/careerdock
-- Verdox (2025, dev complete) — self-hosted test orchestration: triggers GitHub Actions test runs against your repos and ingests results via webhooks and SSE, on infra you control. Go, Echo, Next.js, PostgreSQL, Redis. Source: https://github.com/sujaykumarsuman/verdox
 - Projects hub — https://projects.sujaykumar.dev/ — landing page for the apps Sujay self-hosts on a single-node k3s cluster, deployed by Flux GitOps:
   - airlift (live) — optical file transfer out of an air-gapped machine: the file plays as an animated QR loop, a phone scans it, and the far side reassembles and verifies it. https://projects.sujaykumar.dev/airlift/ · source https://github.com/sujaykumarsuman/airlift
   - landscape (admin only) — read-only control-plane view of the cluster mapping repos → image builds → Flux → running workloads. https://projects.sujaykumar.dev/landscape/ · source https://github.com/sujaykumarsuman/landscape

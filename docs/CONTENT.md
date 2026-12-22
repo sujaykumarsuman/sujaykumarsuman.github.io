@@ -114,8 +114,13 @@ scroll, arrow keys/buttons, or click a side card). Kept deliberately minimal.
   `mark` (the big italic glyph on the "photo", e.g. `Cd`), `where` (small caption
   on the photo: a route or repo owner), `stamp` (status on the postage stamp),
   `year`, `href` (where the card opens), `linkLabel` (`Source` / `Open` /
-  `Visit`), `accent` (`terracotta` · `sage` · `lavender` · `sand`), and optional
-  `kind: "hub"` (dark dotted photo, used for the projects-hub card).
+  `Visit`), `accent` (`terracotta` · `sage` · `lavender` · `sand`), optional
+  `kind: "hub"` (dark dotted photo, used for the projects-hub card), and optional
+  `mock` — an animated SVG scene drawn in place of the photo. `mock.type` is one of
+  `qr` · `pipeline` (`lanes[4]`) · `tree` (`nodes[7]`, `query`) · `wal`
+  (`lines[]`) · `tokens` (`prompt`, `options[[token, percent]×3]`) · `hub`
+  (`tiles[6]`); a new type needs a component in `PostcardMock` (sections.jsx).
+  Without `mock`, the photo shows `mark` as a big italic glyph.
 
 The wheel shows the active card plus two either side and wraps round, so any
 number of items works.

@@ -53,10 +53,12 @@ updates are one-file edits to `data.json` (content) or `styles.css` (design).
 ## Recent changes
 
 - **2026-12-22 — projects as a postcard wheel.** The Projects section is now a
-  minimal, floating carousel of polaroid postcards (CareerDock, Verdox, the
-  self-hosted apps, and a card for the projects hub), with a link to
+  minimal, floating carousel of polaroid postcards (the self-hosted apps and a
+  card for the projects hub, each with a small animated SVG mockup as its
+  "photo"), with a link to
   `projects.sujaykumar.dev` under it. The old feature lists and CSS product
-  mockups were removed (in git history if wanted back). Added `llms.txt` +
+  mockups were removed, and CareerDock and Verdox are off the list for now (all
+  in git history). Added `llms.txt` +
   `llms-full.txt` and a footer footnote pointing AI agents at them.
 
 ## Known issues / open follow-ups

@@ -14,8 +14,6 @@ This file is for AI agents and crawlers. The site at https://sujaykumar.dev rend
 
 ## Projects
 
-- [CareerDock](https://github.com/skriptvalley/careerdock): career intelligence for tech job seekers in India (Go, Next.js, PostgreSQL, Claude API)
-- [Verdox](https://github.com/sujaykumarsuman/verdox): self-hosted test orchestration on GitHub Actions, no vendor lock-in (Go, Next.js, PostgreSQL, Redis)
 - [Projects hub](https://projects.sujaykumar.dev/): the apps Sujay self-hosts on a k3s cluster, deployed with Flux GitOps
 - [airlift](https://projects.sujaykumar.dev/airlift/): moves files out of an air-gapped machine as an animated QR loop (Go)
 - [landscape](https://projects.sujaykumar.dev/landscape/): read-only, live map of the k3s cluster from git repo to running pod (Go; admin only)
