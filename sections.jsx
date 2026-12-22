@@ -391,7 +391,7 @@ function Projects() {
 
   const onPointerDown = (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    ptr.current = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, moved: false };
+    ptr.current = { id: e.pointerId, type: e.pointerType, x: e.clientX, y: e.clientY, dx: 0, moved: false, gap: gapPx() };
   };
   const onPointerMove = (e) => {
     const p = ptr.current;
@@ -405,7 +405,11 @@ function Projects() {
       try { stageRef.current.setPointerCapture(e.pointerId); } catch (err) {}
     }
     p.dx = dx;
-    setDrag(dx);
+    // Rubber-band: the wheel follows the finger but never moves more than ~60% of
+    // a card, so a long swipe (or a zoomed-out "desktop site" view, where a short
+    // finger move is many CSS px) can't fling the whole stack off-screen.
+    const max = p.gap * 0.6;
+    setDrag(max * Math.tanh(dx / max));
   };
   const endDrag = (e) => {
     const p = ptr.current;
@@ -414,8 +418,10 @@ function Projects() {
     if (!p.moved) return;
     suppressClick.current = true;
     setTimeout(() => { suppressClick.current = false; }, 0);
-    const steps = Math.round(p.dx / gapPx());
-    const by = steps !== 0 ? steps : (Math.abs(p.dx) > 40 ? Math.sign(p.dx) : 0);
+    // Touch: one card per swipe. Mouse: a long drag may skip up to two cards.
+    const flick = Math.abs(p.dx) > 30 ? Math.sign(p.dx) : 0;
+    const steps = Math.max(-2, Math.min(2, Math.round(p.dx / p.gap)));
+    const by = p.type === 'mouse' ? (steps || flick) : flick;
     setDrag(0);
     if (by) setActive(a => (((a - by) % n) + n) % n);
   };
