@@ -3,7 +3,7 @@
 > Current state of the repo, for humans and agents picking up work. Update this
 > file as things change.
 
-**Last updated:** 2026-09-16
+**Last updated:** 2026-12-22
 **Branch model:** `main` is the only long-lived branch (production for both
 deliverables). Work happens on short-lived feature branches → PR →
 squash-merge. See [`GIT_STRATEGY.md`](GIT_STRATEGY.md).
@@ -49,6 +49,15 @@ updates are one-file edits to `data.json` (content) or `styles.css` (design).
 | Projects hub delivery | Docker image → GHCR → Flux → k3s (GitOps) | The hub needs a real web server / routing; GitOps keeps deploys declarative |
 
 ---
+
+## Recent changes
+
+- **2026-12-22 — projects as a postcard wheel.** The Projects section is now a
+  minimal, floating carousel of polaroid postcards (CareerDock, Verdox, the
+  self-hosted apps, and a card for the projects hub), with a link to
+  `projects.sujaykumar.dev` under it. The old feature lists and CSS product
+  mockups were removed (in git history if wanted back). Added `llms.txt` +
+  `llms-full.txt` and a footer footnote pointing AI agents at them.
 
 ## Known issues / open follow-ups
 

@@ -29,12 +29,12 @@ updates.
   "about":           { /* section header, bio paragraphs, "At a glance" sidebar */ },
   "skills":          { /* section header + grouped skill chips */ },
   "experience":      { /* section header, upcoming badge, timeline of roles */ },
-  "projects":        { /* section header, badge/label text, feature cards + mockups */ },
+  "projects":        { /* section header, wheel labels, hub link, postcard items */ },
   "recommendations": { /* section header, labels, endorsement carousel items */ },
   "writing":         { /* section header + writing list (defined but NOT mounted) */ },
   "resume":          { /* resume card eyebrow / title / subtitle / CTA labels */ },
   "contact":         { /* "Connect" card copy, icon labels, social links */ },
-  "footer":          { /* footer prefix + right-hand text */ }
+  "footer":          { /* footer prefix, right-hand text, AI-agents footnote */ }
 }
 ```
 
@@ -104,28 +104,21 @@ accordion; the first non-`upcoming` role is expanded by default). Each item:
 true` gives the item a dashed treatment and appends the `upcomingBadge`.
 
 ### `projects`
-`header`, `claudeBadge` (text for the "built with Claude" pill), `linkLabels.{
-source, live }`, and `items[]`. Each project:
+Rendered as a floating "wheel" of polaroid postcards (drag, swipe, sideways
+scroll, arrow keys/buttons, or click a side card). Kept deliberately minimal.
 
-- Required: `id`, `name`, `tagline`, `description`, `status`, `year`, `tech[]`,
-  `features[]`.
-- Optional: `repo`, `live`, `role`, `pending` + `pendingLabel` + `pendingItems[]`
-  (the "building next" block), `builtWithClaude` (bool), `accent`, `mock`.
-- `status` becomes a CSS class (`status-<lowercased-hyphenated>`, e.g.
-  `Dev Complete` → `status-dev-complete`) — reuse existing status strings so the
-  styling exists.
-- `accent` selects the card accent via `accent-<value>` (in use: `terracotta`,
-  `sage`; see DESIGN.md for the accent palette).
+- `header`, `labels.{ carousel, previous, next, hint }` (aria labels + the
+  desktop hint line), and `hub.{ label, linkText, href }` (the line under the
+  wheel that links the projects hub).
+- `items[]` — each postcard: `id`, `name`, `tagline` (one line; clamps at two),
+  `mark` (the big italic glyph on the "photo", e.g. `Cd`), `where` (small caption
+  on the photo: a route or repo owner), `stamp` (status on the postage stamp),
+  `year`, `href` (where the card opens), `linkLabel` (`Source` / `Open` /
+  `Visit`), `accent` (`terracotta` · `sage` · `lavender` · `sand`), and optional
+  `kind: "hub"` (dark dotted photo, used for the projects-hub card).
 
-`mock` renders a **CSS-only product mockup**. Two `type`s are supported:
-- `"careerdock"` — sidebar + filterable rows. Fields: `url`, `logo`, `navItems[]`,
-  `activeNav`, `searchPlaceholder`, `rows[]` (each `{ name, status, tech, score }`).
-- `"verdox"` — test-runs dashboard. Fields: `url`, `logo`, `navItems[]`,
-  `activeNav`, `title`, `count`, `live`, `rows[]` (each `{ repo, branch, status ∈
-  pass|run|fail, duration, groups }`), `statusLabels`.
-
-Adding a **third** mock type is the one project edit that needs code: add a
-component in `sections.jsx` and wire it into `ProjectMock`.
+The wheel shows the active card plus two either side and wraps round, so any
+number of items works.
 
 ### `recommendations`
 `header`, `seeAllLabel`, `linkedinIconLabel`, `navAriaLabels.{ previous, next }`,
@@ -151,7 +144,16 @@ social link with a single entry here.
 
 ### `footer`
 `leftPrefix` (e.g. `©`) and `rightText`. The year and `meta.name` are appended
-automatically.
+automatically. Optional `agents.{ label, links[] }` renders the centre
+"For AI agents: llms.txt · llms-full.txt" footnote.
+
+### `llms.txt` / `llms-full.txt` (repo root, not `data.json`)
+Plain-text versions of the site for AI agents and crawlers (the page itself is
+rendered by JavaScript, so its raw HTML carries almost no text). `llms.txt` is
+the short index ([llmstxt.org](https://llmstxt.org) format); `llms-full.txt` is
+the whole page as text. They are hand-written — **update them when `data.json`
+content changes** (roles, projects, contact). `index.html` also links them in a
+`<link rel="alternate">` and a visually hidden note inside `#root`.
 
 ---
 
@@ -163,9 +165,8 @@ automatically.
 **Add a role** — append to `experience.items` (shape above). Newest usually goes
 first; add `"upcoming": true` for a not-yet-started role.
 
-**Add a project** — append to `projects.items` (fields above). Reuse an existing
-`accent` and `status` string, or add matching CSS in `styles.css` if you need a
-new one.
+**Add a project** — append to `projects.items` (fields above), reusing an
+existing `accent`. Also add a line for it to `llms.txt` and `llms-full.txt`.
 
 **Reorder / rename nav** — edit `nav.links`. Keep each `id` matching a section
 `id`; `label` is free text.
